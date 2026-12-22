@@ -1,4 +1,5 @@
 ﻿using ORCToolKit.Extensions;
+using System.Reflection;
 
 namespace ORCToolKit
 {
@@ -8,11 +9,23 @@ namespace ORCToolKit
 
 		static public void Initialize()
 		{
-			using ( StreamReader reader = new StreamReader( "strings.txt" ) )
+			// strings.txt always lives in the EXE folder, regardless of where the working directory is
+			string? directory = Path.GetDirectoryName( Assembly.GetExecutingAssembly().Location );
+			if ( directory == null )
+				return;
+
+			try
 			{
-				string? line;
-				while ( (line = reader.ReadLine()) != null )
-					_dict.TryAdd( line.GetCRC32(), line );
+				using ( StreamReader reader = new StreamReader( directory + @"\strings.txt" ) )
+				{
+					string? line;
+					while ( (line = reader.ReadLine()) != null )
+						_dict.TryAdd( line.GetCRC32(), line );
+				}
+			}
+			catch ( FileNotFoundException )
+			{
+				// ignore this one, but still throw others
 			}
 		}
 
