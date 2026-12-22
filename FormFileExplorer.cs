@@ -141,8 +141,14 @@ namespace ORCToolKit
 
 		private void GameFilesExplorer_NodeMouseDoubleClick( object sender, TreeNodeMouseClickEventArgs e )
 		{
-			if ( e.Node.Nodes.Count < 1 )
-				OpenExplorerFile( e.Node );
+			// HACK: read selected node instead of what's supplied into this event
+			// because if you double click a never-before-opened folder node, it will
+			// pass a completely arbitrary newly created subnode into this event
+			// that is NOT actually selected!
+			TreeView fileExplorer = (TreeView)sender;
+			TreeNode selectedNode = fileExplorer.SelectedNode;
+			if ( selectedNode != null && selectedNode.Nodes.Count < 1 )
+				OpenExplorerFile( selectedNode );
 		}
 
 		private void MenuStripItemToolsLocalizationEditor_Click( object sender, EventArgs e )
