@@ -414,14 +414,14 @@ namespace ORCToolKit.FileTypes
 			{
 				using ( BinaryWriter writer = new BinaryWriter( bufferStream, Encoding.UTF8, true ) )
 				{
-					UInt16 valueSize = Convert.ToUInt16( ValueSize );
+					Int32 valueSize = ValueSize;
 					if ( Key == 2952159793 )
 					{
 						// HACK: for some reason, entries with this key store a different layout?!?!?
 						// according to the disassembly of the game, it doesn't even parse this entry, it just skips it!
 						// possibly some debug info of the file?
 						writer.Write( Key );
-						writer.Write( Convert.ToUInt32( valueSize ), endian );
+						writer.Write( valueSize, endian );
 					}
 					else
 					{
@@ -429,7 +429,7 @@ namespace ORCToolKit.FileTypes
 						entryHeader.Key = Key;
 						entryHeader.ValueType = ValueType;
 						entryHeader.Unknown = Flags;
-						entryHeader.ValueSize = valueSize;
+						entryHeader.ValueSize = Convert.ToUInt16( valueSize );
 						writer.WriteType( entryHeader, endian );
 					}
 
