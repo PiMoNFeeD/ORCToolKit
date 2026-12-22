@@ -1,5 +1,6 @@
 ﻿using ORCToolKit.FileTypes;
 using System.Diagnostics;
+using static System.ComponentModel.Design.ObjectSelectorEditor;
 
 namespace ORCToolKit
 {
@@ -55,6 +56,57 @@ namespace ORCToolKit
 				insertTo.Add( entryTableNode );
 
 			return entryTableNode;
+		}
+
+		public void AddEntryToTable( SWB2DatabaseFile.Entry entry, SWB2DatabaseFile.EntryTable entryTable )
+		{
+			TreeNode? tableNode = FindTreeNodeForEntry( Nodes, entryTable );
+			if ( tableNode == null )
+				return;
+
+			entryTable.Entries.Add( entry );
+
+			BeginUpdate();
+
+			TreeNode? newNode = null;
+			if ( tableNode.Nodes.Count > 0 && tableNode.Nodes[0].Tag != null )
+			{
+				// if the child list has already been populated, then manually add a new node
+				newNode = CreateEntryNode( entry, tableNode.Nodes );
+			}
+			else
+			{
+				// otherwise, just expand it and let it make a node manually
+				if ( tableNode.Nodes.Count == 0 ) // make sure it can actually expand!
+					tableNode.Nodes.Add( new TreeNode() );
+				tableNode.Expand();
+
+				newNode = FindTreeNodeForEntry( Nodes, entry );
+				Debug.Assert( newNode != null );
+			}
+
+			EndUpdate();
+			SelectedNode = newNode;
+		}
+
+		public TreeNode? FindTreeNodeForEntry( object entry ) => FindTreeNodeForEntry( Nodes, entry );
+		private TreeNode? FindTreeNodeForEntry( TreeNodeCollection nodes, object entry )
+		{
+			foreach ( TreeNode node in nodes )
+			{
+				if ( node.Tag == entry )
+					return node;
+
+				// only look through child nodes if it's actually populated nodes with valid entries
+				if ( node.Nodes.Count > 0 && node.Nodes[0].Tag != null )
+				{
+					TreeNode? childNode = FindTreeNodeForEntry( node.Nodes, entry );
+					if ( childNode != null )
+						return childNode;
+				}
+			}
+
+			return null;
 		}
 
 		private void TreeViewSWB2EntryExplorer_BeforeExpand( object? sender, TreeViewCancelEventArgs e )

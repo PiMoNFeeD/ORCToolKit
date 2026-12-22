@@ -20,6 +20,7 @@ namespace ORCToolKit
 			OnOpenFile += FormSWB2DatabaseEditor_OnOpenFile;
 			OnSaveFile += FormSWB2DatabaseEditor_OnSaveFile;
 			OnEntriesUpdated += FormSWB2DatabaseEditor_OnEntriesUpdated;
+			MenuStripItemEdit.DropDownOpening += MenuStripItemEdit_DropDownOpening;
 #if DEBUG // for hashcat
 			EntryTreeView.NodeMouseClick += EntryTreeView_NodeMouseClick1;
 #endif
@@ -82,13 +83,15 @@ namespace ORCToolKit
 					new LocalizedControl { Object = MenuStripItemFileOpen, ObjectName = MenuStripItemFileOpen.Name, FieldName = "Text" },
 					new LocalizedControl { Object = MenuStripItemFileSave, ObjectName = MenuStripItemFileSave.Name, FieldName = "Text" },
 					new LocalizedControl { Object = MenuStripItemEdit, ObjectName = MenuStripItemEdit.Name, FieldName = "Text" },
+					new LocalizedControl { Object = MenuStripItemEditInsertEntry, ObjectName = MenuStripItemEditInsertEntry.Name, FieldName = "Text" },
 					new LocalizedControl { Object = MenuStripItemEditInsertEntryTable, ObjectName = MenuStripItemEditInsertEntryTable.Name, FieldName = "Text" },
+					new LocalizedControl { Object = MenuStripItemEditRemoveEntry, ObjectName = MenuStripItemEditRemoveEntry.Name, FieldName = "Text" },
 					new LocalizedControl { Object = MenuStripItemFileExit, ObjectName = MenuStripItemFileExit.Name, FieldName = "Text" },
 					new LocalizedControl { Object = MenuStripItemEditSearch, ObjectName = MenuStripItemEditSearch.Name, FieldName = "Text" },
 					new LocalizedControl { Object = MenuStripItemEditSearchForward, ObjectName = MenuStripItemEditSearchForward.Name, FieldName = "Text" },
 					new LocalizedControl { Object = MenuStripItemEditSearchBackward, ObjectName = MenuStripItemEditSearchBackward.Name, FieldName = "Text" },
 					new LocalizedControl { Object = EntryTreeViewContextMenuItemInsertEntry, ObjectName = EntryTreeViewContextMenuItemInsertEntry.Name, FieldName = "Text" },
-					new LocalizedControl { Object = EntryTreeViewContextMenuItemDelete, ObjectName = EntryTreeViewContextMenuItemDelete.Name, FieldName = "Text" },
+					new LocalizedControl { Object = EntryTreeViewContextMenuItemRemove, ObjectName = EntryTreeViewContextMenuItemRemove.Name, FieldName = "Text" },
 				];
 			}
 		}
@@ -151,6 +154,12 @@ namespace ORCToolKit
 			StatusStripEntriesLabel.Text = string.Format( Resources.ORCToolKit.NumberOfEntries, _file.EntryTables.Count );
 		}
 
+		private void MenuStripItemEdit_DropDownOpening( object? sender, EventArgs e )
+		{
+			MenuStripItemEditInsertEntry.Enabled = (EntryTreeView.SelectedNode != null);
+			MenuStripItemEditRemoveEntry.Enabled = (EntryTreeView.SelectedNode != null);
+		}
+
 		override protected bool TrySearch( SearchDirection direction, string searchString, bool wholeWord, bool caseSensitive )
 		{
 			MenuStripItemEditSearchForward.Enabled = true;
@@ -198,11 +207,37 @@ namespace ORCToolKit
 			Close();
 		}
 
+		private void MenuStripItemEditInsertEntry_Click( object sender, EventArgs e )
+		{
+			TreeNode selectedNode = EntryTreeView.SelectedNode;
+			if ( selectedNode == null )
+				return;
+
+			SWB2DatabaseFile.EntryTable? selectedTable = null;
+			if ( selectedNode.Tag is SWB2DatabaseFile.EntryTable )
+				selectedTable = (SWB2DatabaseFile.EntryTable)selectedNode.Tag;
+			else if ( selectedNode.Tag is SWB2DatabaseFile.Entry )
+				selectedTable = ((SWB2DatabaseFile.Entry)selectedNode.Tag).ParentTable;
+			if ( selectedTable == null )
+				return;
+
+			SWB2DatabaseFile.Entry newEntry = new SWB2DatabaseFile.Entry( selectedTable );
+			EntryTreeView.AddEntryToTable( newEntry, selectedTable );
+			EntriesUpdated();
+		}
+
 		private void MenuStripItemEditInsertEntryTable_Click( object sender, EventArgs e )
 		{
-			SWB2DatabaseFile.EntryTable newEntry = new SWB2DatabaseFile.EntryTable( null );
-			_file.EntryTables.Add( newEntry );
-			EntryTreeView.SelectedNode = EntryTreeView.CreateEntryTableNode( newEntry, EntryTreeView.Nodes );
+			SWB2DatabaseFile.EntryTable newEntryTable = new SWB2DatabaseFile.EntryTable( null );
+			_file.EntryTables.Add( newEntryTable );
+			EntryTreeView.SelectedNode = EntryTreeView.CreateEntryTableNode( newEntryTable, EntryTreeView.Nodes );
+		}
+
+		private void MenuStripItemEditRemoveEntry_Click( object sender, EventArgs e )
+		{
+			TreeNode selectedNode = EntryTreeView.SelectedNode;
+			if ( selectedNode != null )
+				RemoveTreeNode( selectedNode );
 		}
 
 		private void MenuStripItemEditSearch_Click( object sender, EventArgs e )
@@ -247,76 +282,18 @@ namespace ORCToolKit
 
 		private void EntryTreeViewContextMenuItemInsertEntry_Click( object sender, EventArgs e )
 		{
-			EntryTreeView.BeginUpdate();
-
 			TreeNode selectedNode = (TreeNode)EntryTreeViewContextMenu.Tag;
 			SWB2DatabaseFile.EntryTable selectedTable = (SWB2DatabaseFile.EntryTable)selectedNode.Tag;
 
 			SWB2DatabaseFile.Entry newEntry = new SWB2DatabaseFile.Entry( selectedTable );
-			selectedTable.Entries.Add( newEntry );
-
-			TreeNode? newNode = null;
-			if ( selectedNode.Nodes.Count > 0 && selectedNode.Nodes[0].Tag != null )
-			{
-				// if the child list has already been populated, then manually add a new node
-				newNode = EntryTreeView.CreateEntryNode( newEntry, selectedNode.Nodes );
-			}
-			else
-			{
-				// otherwise, just expand it and let it make a node manually
-				if ( selectedNode.Nodes.Count == 0 ) // make sure it can actually expand!
-					selectedNode.Nodes.Add( new TreeNode() );
-				selectedNode.Expand();
-
-				newNode = FindTreeNodeForEntry( EntryTreeView.Nodes, newEntry );
-				Debug.Assert( newNode != null );
-			}
-			EntryTreeView.EndUpdate();
-			EntryTreeView.SelectedNode = newNode;
-
+			EntryTreeView.AddEntryToTable( newEntry, selectedTable );
 			EntriesUpdated();
 		}
 
-		private void EntryTreeViewContextMenuItemDelete_Click( object sender, EventArgs e )
+		private void EntryTreeViewContextMenuItemRemove_Click( object sender, EventArgs e )
 		{
 			TreeNode selectedNode = (TreeNode)EntryTreeViewContextMenu.Tag;
-			object selectedEntry = selectedNode.Tag;
-			if ( selectedEntry is SWB2DatabaseFile.EntryTable entryTable )
-			{
-				if ( entryTable.ParentTable != null )
-				{
-					foreach ( SWB2DatabaseFile.Entry entry in entryTable.Entries )
-					{
-						if ( entry.Value == selectedEntry )
-						{
-							entryTable.Entries.Remove( entry );
-							break;
-						}
-					}
-				}
-				else
-				{
-					_file.EntryTables.Remove( entryTable );
-				}
-			}
-			else
-			{
-				SWB2DatabaseFile.Entry entry = (SWB2DatabaseFile.Entry)selectedEntry;
-				Debug.Assert( entry.ParentTable != null );
-
-				foreach ( SWB2DatabaseFile.Entry subEntry in entry.ParentTable.Entries )
-				{
-					if ( subEntry == entry )
-					{
-						entry.ParentTable.Entries.Remove( subEntry );
-						break;
-					}
-				}
-			}
-
-			selectedNode.Remove();
-
-			EntriesUpdated();
+			RemoveTreeNode( selectedNode );
 		}
 
 		private void EntryPropertyGrid_PropertyValueChanged( object s, PropertyValueChangedEventArgs e )
@@ -325,35 +302,16 @@ namespace ORCToolKit
 				return;
 
 			PropertyGrid entryPropertyGrid = (PropertyGrid)s;
-			TreeNode? treeNode = FindTreeNodeForEntry( EntryTreeView.Nodes, EntryPropertyGrid.SelectedObject );
+			TreeNode? treeNode = EntryTreeView.FindTreeNodeForEntry( EntryPropertyGrid.SelectedObject );
 			Debug.Assert( treeNode != null );
 			EntryPropertyGrid.Refresh();
 
 			EntriesUpdated();
 		}
 
-		private TreeNode? FindTreeNodeForEntry( TreeNodeCollection nodes, object entry )
-		{
-			foreach ( TreeNode node in nodes )
-			{
-				if ( node.Tag == entry )
-					return node;
-
-				// only look through child nodes if it's actually populated nodes with valid entries
-				if ( node.Nodes.Count > 0 && node.Nodes[0].Tag != null )
-				{
-					TreeNode? childNode = FindTreeNodeForEntry( node.Nodes, entry );
-					if ( childNode != null )
-						return childNode;
-				}
-			}
-
-			return null;
-		}
-
 		// NOTE: this uses CRC32.ToString() for comparison purposes, so that we can find by *exactly* how they are visualized
 		// rather than the CRC32 of the string itself (so that you can search by both strings and CRC32s at the same time!)
-		public object? RecursiveFindSWB2Entry( SWB2DatabaseFile.EntryTable entryTable, ref object? searchStartPoint, SearchDirection direction, string searchString, bool wholeWord, bool caseSensitive )
+		private object? RecursiveFindSWB2Entry( SWB2DatabaseFile.EntryTable entryTable, ref object? searchStartPoint, SearchDirection direction, string searchString, bool wholeWord, bool caseSensitive )
 		{
 			if ( searchStartPoint != null )
 			{
@@ -423,14 +381,14 @@ namespace ORCToolKit
 			return null;
 		}
 
-		private TreeNode FindAndExpandTreeNodeForEntry( TreeNodeCollection nodes, object entry )
+		private TreeNode FindAndExpandTreeNodeForEntry( TreeNodeCollection nodes, object unknownEntry )
 		{
 			// expand our parent first, because we won't exist until the parent gets expanded!
-			SWB2DatabaseFile.EntryTable? parentTable;
-			if ( entry is SWB2DatabaseFile.EntryTable entryTable )
+			SWB2DatabaseFile.EntryTable? parentTable = null;
+			if ( unknownEntry is SWB2DatabaseFile.EntryTable entryTable )
 				parentTable = entryTable.ParentTable;
-			else
-				parentTable = (entry as SWB2DatabaseFile.Entry).ParentTable;
+			else if ( unknownEntry is SWB2DatabaseFile.Entry entry )
+				parentTable = entry.ParentTable;
 
 			if ( parentTable != null )
 			{
@@ -444,13 +402,63 @@ namespace ORCToolKit
 
 			foreach ( TreeNode node in nodes )
 			{
-				if ( node.Tag == entry )
+				if ( node.Tag == unknownEntry )
 					return node;
 			}
 
 			// we should NEVER end up here!
 			Debug.Assert( false );
 			return null;
+		}
+
+		private void RemoveTreeNode( TreeNode nodeToRemove )
+		{
+			object entryToRemove = nodeToRemove.Tag;
+			if ( entryToRemove is SWB2DatabaseFile.EntryTable entryTable )
+			{
+				if ( entryTable.ParentTable != null )
+				{
+					bool bSuccess = false;
+					foreach ( SWB2DatabaseFile.Entry entry in entryTable.ParentTable.Entries )
+					{
+						if ( entry.Value == entryToRemove )
+						{
+							entryTable.Entries.Remove( entry );
+							bSuccess = true;
+							break;
+						}
+					}
+					Debug.Assert( bSuccess );
+				}
+				else
+				{
+					bool bSuccess = _file.EntryTables.Remove( entryTable );
+					Debug.Assert( bSuccess );
+				}
+			}
+			else if ( entryToRemove is SWB2DatabaseFile.Entry entry )
+			{
+				Debug.Assert( entry.ParentTable != null );
+
+				bool bSuccess = false;
+				foreach ( SWB2DatabaseFile.Entry subEntry in entry.ParentTable.Entries )
+				{
+					if ( subEntry == entry )
+					{
+						entry.ParentTable.Entries.Remove( subEntry );
+						bSuccess = true;
+						break;
+					}
+				}
+				Debug.Assert( bSuccess );
+			}
+			else
+			{
+				Debug.Assert( false );
+			}
+
+			nodeToRemove.Remove();
+			EntriesUpdated();
 		}
 	}
 }

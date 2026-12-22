@@ -39,7 +39,9 @@
 			StatusStripEntriesLabel = new ToolStripStatusLabel();
 			MenuStrip = new MenuStrip();
 			MenuStripItemEdit = new ToolStripMenuItem();
+			MenuStripItemEditInsertEntry = new ToolStripMenuItem();
 			MenuStripItemEditInsertEntryTable = new ToolStripMenuItem();
+			MenuStripItemEditRemoveEntry = new ToolStripMenuItem();
 			MenuStripItemEditSeparator1 = new ToolStripSeparator();
 			MenuStripItemEditSearch = new ToolStripMenuItem();
 			MenuStripItemEditSearchForward = new ToolStripMenuItem();
@@ -47,7 +49,7 @@
 			EntryTreeView = new TreeViewSWB2EntryExplorer();
 			EntryTreeViewContextMenu = new ContextMenuStrip( components );
 			EntryTreeViewContextMenuItemInsertEntry = new ToolStripMenuItem();
-			EntryTreeViewContextMenuItemDelete = new ToolStripMenuItem();
+			EntryTreeViewContextMenuItemRemove = new ToolStripMenuItem();
 			EntryPropertyGrid = new PropertyGrid();
 			SplitContainer = new SplitContainer();
 			MenuStripItemFile = new ToolStripMenuItem();
@@ -128,18 +130,34 @@
 			// 
 			// MenuStripItemEdit
 			// 
-			MenuStripItemEdit.DropDownItems.AddRange( new ToolStripItem[] { MenuStripItemEditInsertEntryTable, MenuStripItemEditSeparator1, MenuStripItemEditSearch, MenuStripItemEditSearchForward, MenuStripItemEditSearchBackward } );
+			MenuStripItemEdit.DropDownItems.AddRange( new ToolStripItem[] { MenuStripItemEditInsertEntry, MenuStripItemEditInsertEntryTable, MenuStripItemEditRemoveEntry, MenuStripItemEditSeparator1, MenuStripItemEditSearch, MenuStripItemEditSearchForward, MenuStripItemEditSearchBackward } );
 			MenuStripItemEdit.Name = "MenuStripItemEdit";
 			MenuStripItemEdit.Size = new Size( 39, 20 );
 			MenuStripItemEdit.Text = "Edit";
 			// 
+			// MenuStripItemEditInsertEntry
+			// 
+			MenuStripItemEditInsertEntry.Name = "MenuStripItemEditInsertEntry";
+			MenuStripItemEditInsertEntry.ShortcutKeys = Keys.Insert;
+			MenuStripItemEditInsertEntry.Size = new Size( 233, 22 );
+			MenuStripItemEditInsertEntry.Text = "Insert entry";
+			MenuStripItemEditInsertEntry.Click += MenuStripItemEditInsertEntry_Click;
+			// 
 			// MenuStripItemEditInsertEntryTable
 			// 
 			MenuStripItemEditInsertEntryTable.Name = "MenuStripItemEditInsertEntryTable";
-			MenuStripItemEditInsertEntryTable.ShortcutKeys = Keys.Insert;
+			MenuStripItemEditInsertEntryTable.ShortcutKeys = Keys.Control | Keys.Insert;
 			MenuStripItemEditInsertEntryTable.Size = new Size( 233, 22 );
-			MenuStripItemEditInsertEntryTable.Text = "Insert entry";
+			MenuStripItemEditInsertEntryTable.Text = "Insert entry table";
 			MenuStripItemEditInsertEntryTable.Click += MenuStripItemEditInsertEntryTable_Click;
+			// 
+			// MenuStripItemEditRemoveEntry
+			// 
+			MenuStripItemEditRemoveEntry.Name = "MenuStripItemEditRemoveEntry";
+			MenuStripItemEditRemoveEntry.ShortcutKeys = Keys.Delete;
+			MenuStripItemEditRemoveEntry.Size = new Size( 233, 22 );
+			MenuStripItemEditRemoveEntry.Text = "Remove selected";
+			MenuStripItemEditRemoveEntry.Click += MenuStripItemEditRemoveEntry_Click;
 			// 
 			// MenuStripItemEditSeparator1
 			// 
@@ -183,7 +201,7 @@
 			// 
 			// EntryTreeViewContextMenu
 			// 
-			EntryTreeViewContextMenu.Items.AddRange( new ToolStripItem[] { EntryTreeViewContextMenuItemInsertEntry, EntryTreeViewContextMenuItemDelete } );
+			EntryTreeViewContextMenu.Items.AddRange( new ToolStripItem[] { EntryTreeViewContextMenuItemInsertEntry, EntryTreeViewContextMenuItemRemove } );
 			EntryTreeViewContextMenu.Name = "EntryTreeViewContextMenu";
 			EntryTreeViewContextMenu.Size = new Size( 118, 114 );
 			// 
@@ -194,12 +212,12 @@
 			EntryTreeViewContextMenuItemInsertEntry.Text = "Insert entry";
 			EntryTreeViewContextMenuItemInsertEntry.Click += EntryTreeViewContextMenuItemInsertEntry_Click;
 			// 
-			// EntryTreeViewContextMenuItemDelete
+			// EntryTreeViewContextMenuItemRemove
 			// 
-			EntryTreeViewContextMenuItemDelete.Name = "EntryTreeViewContextMenuItemDelete";
-			EntryTreeViewContextMenuItemDelete.Size = new Size( 117, 22 );
-			EntryTreeViewContextMenuItemDelete.Text = "Delete";
-			EntryTreeViewContextMenuItemDelete.Click += EntryTreeViewContextMenuItemDelete_Click;
+			EntryTreeViewContextMenuItemRemove.Name = "EntryTreeViewContextMenuItemRemove";
+			EntryTreeViewContextMenuItemRemove.Size = new Size( 117, 22 );
+			EntryTreeViewContextMenuItemRemove.Text = "Remove";
+			EntryTreeViewContextMenuItemRemove.Click += EntryTreeViewContextMenuItemRemove_Click;
 			// 
 			// EntryPropertyGrid
 			// 
@@ -268,7 +286,9 @@
 		private ToolStripMenuItem MenuStripItemEdit;
 		private ToolStripSeparator MenuStripItemFileSeparator1;
 		private ToolStripMenuItem MenuStripItemFileExit;
+		private ToolStripMenuItem MenuStripItemEditInsertEntry;
 		private ToolStripMenuItem MenuStripItemEditInsertEntryTable;
+		private ToolStripMenuItem MenuStripItemEditRemoveEntry;
 		private ToolStripSeparator MenuStripItemEditSeparator1;
 		private ToolStripMenuItem MenuStripItemEditSearch;
 		private ToolStripMenuItem MenuStripItemEditSearchForward;
@@ -277,7 +297,7 @@
 		private TreeViewSWB2EntryExplorer EntryTreeView;
 		private ContextMenuStrip EntryTreeViewContextMenu;
 		private ToolStripMenuItem EntryTreeViewContextMenuItemInsertEntry;
-		private ToolStripMenuItem EntryTreeViewContextMenuItemDelete;
+		private ToolStripMenuItem EntryTreeViewContextMenuItemRemove;
 		private PropertyGrid EntryPropertyGrid;
 		private SplitContainer SplitContainer;
 	}

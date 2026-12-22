@@ -4398,13 +4398,19 @@
         AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 </value>
   </data>
-  <data name="EntryTreeViewContextMenuItemDelete.Text" xml:space="preserve">
+  <data name="EntryTreeViewContextMenuItemRemove.Text" xml:space="preserve">
     <value />
   </data>
   <data name="MenuStripItemEditInsertEntryTable.Text" xml:space="preserve">
     <value />
   </data>
   <data name="EntryTreeViewContextMenuItemInsertEntry.Text" xml:space="preserve">
+    <value />
+  </data>
+  <data name="MenuStripItemEditInsertEntry.Text" xml:space="preserve">
+    <value />
+  </data>
+  <data name="MenuStripItemEditRemoveEntry.Text" xml:space="preserve">
     <value />
   </data>
 </root>

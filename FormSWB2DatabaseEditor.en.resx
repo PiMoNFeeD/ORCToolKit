@@ -121,11 +121,20 @@
   <data name="$this.Icon" type="System.Resources.ResXNullRef, System.Windows.Forms">
     <value />
   </data>
-  <data name="EntryTreeViewContextMenuItemDelete.Text" xml:space="preserve">
-    <value>Delete</value>
+  <data name="EntryTreeViewContextMenuItemRemove.Text" xml:space="preserve">
+    <value>Remove</value>
   </data>
   <data name="MenuStripItemEditInsertEntryTable.Text" xml:space="preserve">
-    <value>Insert table</value>
+    <value>Insert entry table</value>
+  </data>
+  <data name="EntryTreeViewContextMenuItemInsertEntry.Text" xml:space="preserve">
+    <value>Insert entry</value>
+  </data>
+  <data name="MenuStripItemEditInsertEntry.Text" xml:space="preserve">
+    <value>Insert entry</value>
+  </data>
+  <data name="MenuStripItemEditRemoveEntry.Text" xml:space="preserve">
+    <value>Remove selected</value>
   </data>
   <data name="MenuStripItemFile.Text" xml:space="preserve">
     <value>File</value>
@@ -156,8 +165,5 @@
   </data>
   <data name="MenuStripItemEditSearchBackward.Text" xml:space="preserve">
     <value>Search back</value>
-  </data>
-  <data name="EntryTreeViewContextMenuItemInsertEntry.Text" xml:space="preserve">
-    <value>Insert entry</value>
   </data>
 </root>
