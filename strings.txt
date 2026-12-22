@@ -121,7 +121,6 @@ HeroModeCharacter
 Hips
 HitDetectionSettings
 HitEffect
-HitEffectToTetris
 Hologram
 HoverFlags
 HoverVolume
@@ -134,6 +133,7 @@ IgniteBullets
 IgniteExplosion
 IgniteFire
 IgniteIncendiary
+IgniteOnCreate
 IgnitionTime
 ImpactEffect
 ImpactObjectEffect
