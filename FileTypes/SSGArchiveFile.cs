@@ -71,13 +71,6 @@ namespace ORCToolKit.FileTypes
 
 			FileStream? logFile = null;
 			StreamWriter? logWriter = null;
-#if DEBUG
-			if ( bufferStream is FileStream bufferFileStream )
-			{
-				logFile = File.OpenWrite( bufferFileStream.Name + "_log" );
-				logWriter = new StreamWriter( logFile );
-			}
-#endif
 
 			try
 			{
