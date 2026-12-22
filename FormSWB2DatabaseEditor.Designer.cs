@@ -196,6 +196,7 @@
 			EntryTreeView.Name = "EntryTreeView";
 			EntryTreeView.Size = new Size( 580, 512 );
 			EntryTreeView.TabIndex = 3;
+			EntryTreeView.ContextMenuStrip = EntryTreeViewContextMenu;
 			EntryTreeView.AfterSelect += EntryTreeView_AfterSelect;
 			EntryTreeView.NodeMouseClick += EntryTreeView_NodeMouseClick;
 			// 
@@ -204,6 +205,7 @@
 			EntryTreeViewContextMenu.Items.AddRange( new ToolStripItem[] { EntryTreeViewContextMenuItemInsertEntry, EntryTreeViewContextMenuItemRemove } );
 			EntryTreeViewContextMenu.Name = "EntryTreeViewContextMenu";
 			EntryTreeViewContextMenu.Size = new Size( 118, 114 );
+			EntryTreeViewContextMenu.Opening += EntryTreeViewContextMenu_Opening;
 			// 
 			// EntryTreeViewContextMenuItemInsertEntry
 			// 

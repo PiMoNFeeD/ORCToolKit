@@ -21,56 +21,7 @@ namespace ORCToolKit
 			OnSaveFile += FormSWB2DatabaseEditor_OnSaveFile;
 			OnEntriesUpdated += FormSWB2DatabaseEditor_OnEntriesUpdated;
 			MenuStripItemEdit.DropDownOpening += MenuStripItemEdit_DropDownOpening;
-#if DEBUG // for hashcat
-			EntryTreeView.NodeMouseClick += EntryTreeView_NodeMouseClick1;
-#endif
 		}
-
-#if DEBUG // for hashcat
-		private void RecurseEntryTable( ref string result, SWB2DatabaseFile.EntryTable entryTable )
-		{
-			if ( CRC32StringMap.FindString( entryTable.Identifier ) == null )
-			{
-				result += (~(UInt32)entryTable.Identifier).ToString( "X8" );
-				result += '\n';
-			}
-			foreach ( SWB2DatabaseFile.Entry entry in entryTable.Entries )
-			{
-				if ( CRC32StringMap.FindString( entry.Key ) == null )
-				{
-					result += (~(UInt32)entry.Key).ToString( "X8" );
-					result += '\n';
-				}
-				if ( entry.ValueType == SWB2DatabaseFile.EntryValueType.TYPE_STRING_HASH )
-				{
-					CRC32[] values = entry.Value as CRC32[];
-					foreach ( CRC32 value in values )
-					{
-						if ( CRC32StringMap.FindString( value ) == null )
-						{
-							result += (~(UInt32)value).ToString( "X8" );
-							result += '\n';
-						}
-					}
-				}
-				else if ( entry.ValueType == SWB2DatabaseFile.EntryValueType.TYPE_ENTRY_TABLE )
-				{
-					RecurseEntryTable( ref result, entry.Value as SWB2DatabaseFile.EntryTable );
-				}
-			}
-		}
-
-		private void EntryTreeView_NodeMouseClick1( object? sender, TreeNodeMouseClickEventArgs e )
-		{
-			if ( e.Button == MouseButtons.Right )
-			{
-				string result = string.Empty;
-				foreach ( SWB2DatabaseFile.EntryTable entryTable in _file.EntryTables )
-					RecurseEntryTable( ref result, entryTable );
-				Clipboard.SetText( result );
-			}
-		}
-#endif
 
 		public override LocalizedControl[] LocalizedControls
 		{
@@ -260,8 +211,53 @@ namespace ORCToolKit
 			EntryPropertyGrid.SelectedObject = e.Node.Tag;
 		}
 
+#if DEBUG // for hashcat
+		private void RecurseEntryTable( ref string result, SWB2DatabaseFile.EntryTable entryTable )
+		{
+			if ( CRC32StringMap.FindString( entryTable.Identifier ) == null )
+			{
+				result += (~(UInt32)entryTable.Identifier).ToString( "X8" );
+				result += '\n';
+			}
+			foreach ( SWB2DatabaseFile.Entry entry in entryTable.Entries )
+			{
+				if ( CRC32StringMap.FindString( entry.Key ) == null )
+				{
+					result += (~(UInt32)entry.Key).ToString( "X8" );
+					result += '\n';
+				}
+				if ( entry.ValueType == SWB2DatabaseFile.EntryValueType.TYPE_STRING_HASH )
+				{
+					CRC32[] values = entry.Value as CRC32[];
+					foreach ( CRC32 value in values )
+					{
+						if ( CRC32StringMap.FindString( value ) == null )
+						{
+							result += (~(UInt32)value).ToString( "X8" );
+							result += '\n';
+						}
+					}
+				}
+				else if ( entry.ValueType == SWB2DatabaseFile.EntryValueType.TYPE_ENTRY_TABLE )
+				{
+					RecurseEntryTable( ref result, entry.Value as SWB2DatabaseFile.EntryTable );
+				}
+			}
+		}
+#endif
+
 		private void EntryTreeView_NodeMouseClick( object sender, TreeNodeMouseClickEventArgs e )
 		{
+#if DEBUG // for hashcat
+			if ( e.Button == MouseButtons.Right )
+			{
+				string result = string.Empty;
+				foreach ( SWB2DatabaseFile.EntryTable entryTable in _file.EntryTables )
+					RecurseEntryTable( ref result, entryTable );
+				Clipboard.SetText( result );
+			}
+#endif
+
 			TreeView entryView = (TreeView)sender;
 
 			switch ( e.Button )
@@ -269,15 +265,21 @@ namespace ORCToolKit
 				case MouseButtons.Right:
 				{
 					entryView.SelectedNode = e.Node;
-
-					// open context menu
-					EntryTreeViewContextMenuItemInsertEntry.Visible = (e.Node.Tag is SWB2DatabaseFile.EntryTable);
-					EntryTreeViewContextMenu.Tag = e.Node;
-					EntryTreeViewContextMenu.Show( entryView, e.Location );
-
 					break;
 				}
 			}
+		}
+
+		private void EntryTreeViewContextMenu_Opening( object sender, System.ComponentModel.CancelEventArgs e )
+		{
+			TreeNode selectedNode = EntryTreeView.SelectedNode;
+			if ( selectedNode == null )
+				return;
+
+			ContextMenuStrip contextMenu = (ContextMenuStrip)sender;
+
+			EntryTreeViewContextMenuItemInsertEntry.Visible = (selectedNode.Tag is SWB2DatabaseFile.EntryTable);
+			contextMenu.Tag = selectedNode;
 		}
 
 		private void EntryTreeViewContextMenuItemInsertEntry_Click( object sender, EventArgs e )
