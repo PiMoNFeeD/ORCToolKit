@@ -36,7 +36,7 @@ namespace ORCToolKit.Extensions
 			byte[] typeBytes = reader.ReadBytes( Marshal.SizeOf( typeof( T ) ) );
 			if ( NeedToSwapBytes( endian ) )
 			{
-				FieldInfo[] typeFields = typeof( T ).GetFields( BindingFlags.Public | BindingFlags.Instance );
+				FieldInfo[] typeFields = typeof( T ).GetFields( BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance );
 				foreach ( FieldInfo typeField in typeFields )
 				{
 					MarshalAsAttribute? marshalAs = (MarshalAsAttribute?)typeField.GetCustomAttribute( typeof( MarshalAsAttribute ), false );
