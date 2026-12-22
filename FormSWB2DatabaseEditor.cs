@@ -202,7 +202,7 @@ namespace ORCToolKit
 		{
 			SWB2DatabaseFile.EntryTable newEntry = new SWB2DatabaseFile.EntryTable( null );
 			_file.EntryTables.Add( newEntry );
-			EntryTreeView.CreateEntryTableNode( newEntry, EntryTreeView.Nodes );
+			EntryTreeView.SelectedNode = EntryTreeView.CreateEntryTableNode( newEntry, EntryTreeView.Nodes );
 		}
 
 		private void MenuStripItemEditSearch_Click( object sender, EventArgs e )
