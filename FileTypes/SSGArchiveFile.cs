@@ -96,6 +96,7 @@ namespace ORCToolKit.FileTypes
 						throw new FileFormatException();
 
 					_fileVersion = header.Version;
+					_fileAlignment = header.Alignment;
 					if ( _fileVersion == 5 )
 					{
 						_fileAlignment = 16; // this line of code is brought to you by reverse-engineering the game
