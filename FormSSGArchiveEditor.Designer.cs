@@ -168,10 +168,10 @@
 			FilesListView.TabIndex = 3;
 			FilesListView.UseCompatibleStateImageBehavior = false;
 			FilesListView.View = View.Details;
+			FilesListView.ContextMenuStrip = FilesListViewContextMenu;
 			FilesListView.AfterLabelEdit += FilesListView_AfterLabelEdit;
 			FilesListView.DoubleClick += FilesListView_DoubleClick;
 			FilesListView.KeyDown += FilesListView_KeyDown;
-			FilesListView.MouseClick += FilesListView_MouseClick;
 			// 
 			// FilesListViewHeaderName
 			// 
@@ -202,6 +202,7 @@
 			FilesListViewContextMenu.Items.AddRange( new ToolStripItem[] { FilesListViewContextMenuItemOpen, FilesListViewContextMenuItemExtract, FilesListViewContextMenuItemReplace, FilesListViewContextMenuItemRename, FilesListViewContextMenuItemDelete } );
 			FilesListViewContextMenu.Name = "FilesListViewContextMenu";
 			FilesListViewContextMenu.Size = new Size( 118, 114 );
+			FilesListViewContextMenu.Opening += FilesListViewContextMenu_Opening;
 			// 
 			// FilesListViewContextMenuItemOpen
 			// 

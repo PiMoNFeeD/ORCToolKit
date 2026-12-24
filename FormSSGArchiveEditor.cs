@@ -1,5 +1,7 @@
 ﻿using ORCToolKit.Extensions;
+using ORCToolKit.FileTypes;
 using ORCToolKit.Search;
+using System.ComponentModel;
 using System.Diagnostics;
 
 namespace ORCToolKit
@@ -215,26 +217,6 @@ namespace ORCToolKit
 			}
 		}
 
-		private void FilesListView_MouseClick( object sender, MouseEventArgs e )
-		{
-			ListView filesList = (ListView)sender;
-
-			switch ( e.Button )
-			{
-				case MouseButtons.Right:
-				{
-					if ( filesList.SelectedIndices.Count > 0 )
-					{
-						// open context menu
-						FilesListViewContextMenu.Tag = filesList.SelectedItems;
-						FilesListViewContextMenu.Show( filesList, e.Location );
-					}
-
-					break;
-				}
-			}
-		}
-
 		private void FilesListView_AfterLabelEdit( object sender, LabelEditEventArgs e )
 		{
 			if ( e.Label != null )
@@ -244,6 +226,7 @@ namespace ORCToolKit
 					_file.DataSections[item.Index].Name = e.Label;
 					item.Text = e.Label;
 				}
+				EntriesUpdated();
 			}
 		}
 
@@ -271,6 +254,20 @@ namespace ORCToolKit
 					break;
 				}
 			}
+		}
+
+		private void FilesListViewContextMenu_Opening( object sender, CancelEventArgs e )
+		{
+			ListView.SelectedListViewItemCollection selectedItems = FilesListView.SelectedItems;
+			if ( selectedItems.Count < 1 )
+			{
+				e.Cancel = true;
+				return;
+			}
+
+			ContextMenuStrip contextMenu = (ContextMenuStrip)sender;
+
+			contextMenu.Tag = selectedItems;
 		}
 
 		private void FilesListViewContextMenuItemOpen_Click( object sender, EventArgs e )
@@ -361,6 +358,8 @@ namespace ORCToolKit
 							_file.DataSections[selectedItem.Index].RawData = fileData;
 							selectedItem.SubItems[2].Text = fileData.Length.ToString(); // cursed
 						}
+
+						EntriesUpdated();
 					}
 				}
 			}

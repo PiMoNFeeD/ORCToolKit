@@ -1,5 +1,6 @@
 ﻿using ORCToolKit.FileTypes;
 using ORCToolKit.Search;
+using System.ComponentModel;
 using System.Diagnostics;
 
 namespace ORCToolKit
@@ -270,11 +271,14 @@ namespace ORCToolKit
 			}
 		}
 
-		private void EntryTreeViewContextMenu_Opening( object sender, System.ComponentModel.CancelEventArgs e )
+		private void EntryTreeViewContextMenu_Opening( object sender, CancelEventArgs e )
 		{
 			TreeNode selectedNode = EntryTreeView.SelectedNode;
 			if ( selectedNode == null )
+			{
+				e.Cancel = true;
 				return;
+			}
 
 			ContextMenuStrip contextMenu = (ContextMenuStrip)sender;
 
