@@ -1,0 +1,33 @@
+//------------------------------------------------
+// SSG is a data container (archive) used by
+// Hexane Engine, Slant Six Games
+//
+// This version is used in
+// SOCOM U.S. Navy SEALs: Fireteam Bravo 3
+//------------------------------------------------
+
+struct FileHeader
+{
+	uint32 version;
+	uint32 flags; // I believe 0 means uncompressed, 1 means compressed
+	uint32 sectionInfosSize;
+	uint32 sectionNamesSize;
+
+	uint32 uncompressedDataSize;
+	uint32 unk;
+	uint32 compressedDataSize; // unlike RE:ORC, this is a single compressed block, not a section of compressed 64kb segments
+	uint32 unk2;
+	Assert( unk2 == 0 );
+} fileHeader;
+
+// uncompressedDataSize should match the data that comes out when uncompressing the data
+
+struct Section
+{
+	uing32 nameOffset;
+	uint32 uncompressedSize;
+	uint32 uncompressedDataOffset;
+	uint32 unk; // does not match CRC32 of data?
+}
+
+// everything else is the same as RE:ORC, see C# code for reference
