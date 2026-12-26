@@ -70,7 +70,6 @@ namespace ORCToolKit.FileTypes
 			Reset();
 
 			FileStream? logFile = null;
-			StreamWriter? logWriter = null;
 
 			try
 			{
@@ -95,14 +94,6 @@ namespace ORCToolKit.FileTypes
 						_fileAlignment = 16; // this line of code is brought to you by reverse-engineering the game
 						header.CompressedBlocksSize = 0; // speculation, it's not 0 but there is no compression
 					}
-
-					logWriter?.WriteLine( "SSG Header:" );
-					logWriter?.WriteLine( $"Version:              {header.Version}" );
-					logWriter?.WriteLine( $"SectionInfosSize:     {header.SectionInfosSize}" );
-					logWriter?.WriteLine( $"SectionNamesSize:     {header.SectionNamesSize}" );
-					logWriter?.WriteLine( $"SectionDataSize:      {header.SectionDataSize}" );
-					logWriter?.WriteLine( $"CompressedBlocksSize: {header.CompressedBlocksSize}" );
-					logWriter?.WriteLine( $"Alignment:            {header.Alignment}\n" );
 
 					// TODO: console archives are using unknown compression, but it's the same between PS3 and XBOX 360
 					if ( _fileEndianness == Endianness.Big && header.CompressedBlocksSize > 0 )
@@ -182,7 +173,6 @@ namespace ORCToolKit.FileTypes
 										{
 											compressionStream.CopyTo( decompressedStream );
 											decompressedData.AddRange( decompressedStream.GetBuffer() );
-											logWriter?.WriteLine( $"Compressed block: compressed {compressedBlockSize}, decompressed {decompressedStream.Length}" );
 										}
 
 										compressedDataReadSoFar += compressedBlockSize;
@@ -205,15 +195,6 @@ namespace ORCToolKit.FileTypes
 						// and can point to wrong offsets, so use uncompressed size instead
 						compressedDataOffset += MathExtensions.AlignValue( section.UncompressedSize, _fileAlignment );
 
-						logWriter?.WriteLine( $"\nSection {DataSections.Count + 1}:" );
-						logWriter?.WriteLine( $"NameCRC32:         {section.NameCRC32}" );
-						logWriter?.WriteLine( $"NameOffset:        {section.NameOffset}" );
-						logWriter?.WriteLine( $"UncompressedSize:  {section.UncompressedSize}" );
-						logWriter?.WriteLine( $"DataOffset:        {section.DataOffset}" );
-						logWriter?.WriteLine( $"Type:              {section.Type}" );
-						logWriter?.WriteLine( $"UncompressedCRC32: {section.UncompressedCRC32}" );
-						logWriter?.WriteLine( $"CompressedSize:    {section.CompressedSize}" );
-
 						DataSections.Add( dataSection );
 					}
 				}
@@ -224,7 +205,6 @@ namespace ORCToolKit.FileTypes
 			}
 			finally
 			{
-				logWriter?.Close();
 				logFile?.Close();
 			}
 		}

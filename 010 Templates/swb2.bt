@@ -14,45 +14,45 @@ local const byte PrintWarnings = false;
 LittleEndian();
 local uint32 magic = ReadInt();
 if ( magic == 1179011411 ) // "SIFF"
-    LittleEndian();
+	LittleEndian();
 else if ( magic == 1397311046 ) // "FFIS"
-    BigEndian();
+	BigEndian();
 else
-    Assert( false, "This is not an SWB2 file" );
+	Assert( false, "This is not an SWB2 file" );
 
 struct FileHeader
 {
-    uint32 magic1;
-    byte unk1[4];
-    uint32 unk2; // possibly alignment? but the tables don't appear to be aligned..?
-    uint32 unk3; // always zero?
-    Assert( magic1 == 1179011411 ); // "SIFF" or "FFIS"
-    Assert( unk2 == 16 );
-    Assert( unk3 == 0 );
+	uint32 magic1;
+	byte unk1[4];
+	uint32 unk2; // possibly alignment? but the tables don't appear to be aligned..?
+	uint32 unk3; // always zero?
+	Assert( magic1 == 1179011411 ); // "SIFF" or "FFIS"
+	Assert( unk2 == 16 );
+	Assert( unk3 == 0 );
 
-    uint32 magic2;
-    uint32 unk4[3]; // always zero?
-    Assert( magic2 == 1262701639 ); // "GLCK" or "KCLG"
-    Assert( unk4[0] == unk4[1] == unk4[2] == 0 );
+	uint32 magic2;
+	uint32 unk4[3]; // always zero?
+	Assert( magic2 == 1262701639 ); // "GLCK" or "KCLG"
+	Assert( unk4[0] == unk4[1] == unk4[2] == 0 );
 
-    uint32 sizeOfTableData;
+	uint32 sizeOfTableData;
 	uint32 numTables;
 } fileHeader;
 Assert( (FileSize() - FTell()) == fileHeader.sizeOfTableData );
 
 typedef enum <ubyte>
 {
-    TYPE_INT32_STORED = 1,	// (u?)int32 that is stored in the file
-    TYPE_FLOAT_STORED = 2,	// float that is stored in the file
-    TYPE_STRING = 3,		// string that is stored in the file
+	TYPE_INT32_STORED = 1,	// (u?)int32 that is stored in the file
+	TYPE_FLOAT_STORED = 2,	// float that is stored in the file
+	TYPE_STRING = 3,		// string that is stored in the file
 	// I imagine a TYPE_BYTE_STORED would be somewhere here, but there isn't a single asset with a byte type in the game to check...
-    TYPE_ENTRY_TABLE = 6,	// a table that stores key-value entries
-    TYPE_INT32_ZERO = 7,	// (u?)int32 that is always zero, not stored in the file (0)
-    TYPE_INT32_ONE = 8,		// (u?)int32 that is always one, not stored in the file (1)
-    TYPE_FLOAT_ZERO = 9,	// float that is always zero, not stored in the file (0.0)
-    TYPE_FLOAT_ONE = 10,	// float that is always one, not stored in the file (1.0)
-    TYPE_BYTE_ZERO = 11,	// byte that is always zero, not stored in the file (false)
-    TYPE_BYTE_ONE = 12,		// byte that is always one, not stored in the file (true)
+	TYPE_ENTRY_TABLE = 6,	// a table that stores key-value entries
+	TYPE_INT32_ZERO = 7,	// (u?)int32 that is always zero, not stored in the file (0)
+	TYPE_INT32_ONE = 8,		// (u?)int32 that is always one, not stored in the file (1)
+	TYPE_FLOAT_ZERO = 9,	// float that is always zero, not stored in the file (0.0)
+	TYPE_FLOAT_ONE = 10,	// float that is always one, not stored in the file (1.0)
+	TYPE_BYTE_ZERO = 11,	// byte that is always zero, not stored in the file (false)
+	TYPE_BYTE_ONE = 12,		// byte that is always one, not stored in the file (true)
 	TYPE_STRING_HASH = 13,	// the code path that reads this type either reads TYPE_STRING and then extracts a CRC32 of that string, or reads a uint32 directly; this appears correct after inspecting assets with this type
 } ValueType;
 
