@@ -16,5 +16,6 @@ Consider this a future roadmap:
 | SWB2 database editing (things like character stats or level layouts)                    | ✔️ | ✔️ | ❌ | ❌ |
 | Model viewer                                                                            | ❌ | ❌ | ✔️ (see below) | ❓ |
 | Animation viewer                                                                        | ❌ | ❌ | ✔️ (see below) | ❓ |
+| Tweaks (.tbin files)                                                                    | ✔️ | ✔️ | ❌ | ❌ |
 
 If you would like to view models or animations, check out my Blender script for that [here](https://residentevilmodding.boards.net/post/147414). It supports a much wider range of models than any other existing tool, and it's the only tool that can read ORC's animations. I plan on integrating it's functionality into this tool in the future.

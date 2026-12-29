@@ -46,6 +46,7 @@ namespace ORCToolKit
 			MenuStripItemToolsLocalizationEditor = new ToolStripMenuItem();
 			MenuStripItemToolsSSGArchiveEditor = new ToolStripMenuItem();
 			MenuStripItemToolsSWB2DatabaseEditor = new ToolStripMenuItem();
+			MenuStripItemToolsTweaksEditor = new ToolStripMenuItem();
 			MenuStripItemSettings = new ToolStripMenuItem();
 			MenuStripItemSettingsLanguage = new ToolStripMenuItem();
 			GameFilesExplorerContextMenu.SuspendLayout();
@@ -134,7 +135,7 @@ namespace ORCToolKit
 			// 
 			// MenuStripItemTools
 			// 
-			MenuStripItemTools.DropDownItems.AddRange( new ToolStripItem[] { MenuStripItemToolsLocalizationEditor, MenuStripItemToolsSSGArchiveEditor, MenuStripItemToolsSWB2DatabaseEditor } );
+			MenuStripItemTools.DropDownItems.AddRange( new ToolStripItem[] { MenuStripItemToolsLocalizationEditor, MenuStripItemToolsSSGArchiveEditor, MenuStripItemToolsSWB2DatabaseEditor, MenuStripItemToolsTweaksEditor } );
 			MenuStripItemTools.Name = "MenuStripItemTools";
 			MenuStripItemTools.Size = new Size( 46, 20 );
 			MenuStripItemTools.Text = "Tools";
@@ -159,6 +160,13 @@ namespace ORCToolKit
 			MenuStripItemToolsSWB2DatabaseEditor.Size = new Size( 171, 22 );
 			MenuStripItemToolsSWB2DatabaseEditor.Text = "SWB2 Editor";
 			MenuStripItemToolsSWB2DatabaseEditor.Click += MenuStripItemToolsSWB2DatabaseEditor_Click;
+			// 
+			// MenuStripItemToolsTweaksEditor
+			// 
+			MenuStripItemToolsTweaksEditor.Name = "MenuStripItemToolsTweaksEditor";
+			MenuStripItemToolsTweaksEditor.Size = new Size( 171, 22 );
+			MenuStripItemToolsTweaksEditor.Text = "Tweaks Editor";
+			MenuStripItemToolsTweaksEditor.Click += MenuStripItemToolsTweaksEditor_Click;
 			// 
 			// MenuStripItemSettings
 			// 
@@ -216,5 +224,6 @@ namespace ORCToolKit
 		private ToolStripMenuItem MenuStripItemToolsLocalizationEditor;
 		private ToolStripMenuItem MenuStripItemToolsSSGArchiveEditor;
 		private ToolStripMenuItem MenuStripItemToolsSWB2DatabaseEditor;
+		private ToolStripMenuItem MenuStripItemToolsTweaksEditor;
 	}
 }

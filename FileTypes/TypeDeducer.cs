@@ -9,7 +9,9 @@ namespace ORCToolKit.FileTypes
 		Unknown,
 		SSGArchive,
 		LocalizationContainer,
-		SWB2Database
+		SWB2Database,
+		TweaksScript,
+		TweaksBinary
 	};
 
 	static public class TypeDeducer
@@ -45,6 +47,17 @@ namespace ORCToolKit.FileTypes
 				case ".swb2":
 				{
 					type = FileType.SWB2Database;
+					break;
+				}
+				case ".lua":
+				{
+					// TODO: technically, this might not actually be tweaks...
+					type = FileType.TweaksScript;
+					break;
+				}
+				case ".tbin":
+				{
+					type = FileType.TweaksBinary;
 					break;
 				}
 				case "":
@@ -109,6 +122,12 @@ namespace ORCToolKit.FileTypes
 				case FileType.SWB2Database:
 				{
 					editor = new FormSWB2DatabaseEditor();
+					break;
+				}
+				case FileType.TweaksScript:
+				case FileType.TweaksBinary:
+				{
+					editor = new FormTweaksEditor();
 					break;
 				}
 				default:

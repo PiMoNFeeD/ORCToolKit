@@ -279,6 +279,51 @@ namespace ORCToolKit.Resources {
         /// <summary>
         ///   Looks up a localized string similar to .
         /// </summary>
+        internal static string TweaksFile_NameHash_Description {
+            get {
+                return ResourceManager.GetString("TweaksFile.NameHash.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        internal static string TweaksFile_NameHash_Name {
+            get {
+                return ResourceManager.GetString("TweaksFile.NameHash.Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        internal static string TweaksFile_Value_Name {
+            get {
+                return ResourceManager.GetString("TweaksFile.Value.Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        internal static string TweaksFile_ValueLength_Name {
+            get {
+                return ResourceManager.GetString("TweaksFile.ValueLength.Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        internal static string TweaksFile_Values_Name {
+            get {
+                return ResourceManager.GetString("TweaksFile.Values.Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
         internal static string UnableToOpenFileTitle {
             get {
                 return ResourceManager.GetString("UnableToOpenFileTitle", resourceCulture);

@@ -168,5 +168,11 @@ namespace ORCToolKit
 			FormSWB2DatabaseEditor editor = new FormSWB2DatabaseEditor();
 			editor.Show();
 		}
+
+		private void MenuStripItemToolsTweaksEditor_Click( object sender, EventArgs e )
+		{
+			FormTweaksEditor editor = new FormTweaksEditor();
+			editor.Show();
+		}
 	}
 }

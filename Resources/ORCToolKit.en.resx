@@ -141,8 +141,20 @@
   <data name="SWB2DatabaseFile.Entry.Key.Description" xml:space="preserve">
     <value>An identifier which is used by the game to find this entry and obtain the value. This is a CRC32 hash of a string.</value>
   </data>
+  <data name="TweaksFile.NameHash.Description" xml:space="preserve">
+    <value>An identifier which is used by the game to find this entry and obtain the value. This is a CRC32 hash of a string.</value>
+  </data>
   <data name="SWB2DatabaseFile.Entry.Key.Name" xml:space="preserve">
     <value>Key</value>
+  </data>
+  <data name="TweaksFile.NameHash.Name" xml:space="preserve">
+    <value>Key</value>
+  </data>
+  <data name="TweaksFile.Value.Name" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="TweaksFile.Values.Name" xml:space="preserve">
+    <value>Values</value>
   </data>
   <data name="SWB2DatabaseFile.EntryTable.Identifier.Description" xml:space="preserve">
     <value>A key which is used by the game to identify this entry table. This is a CRC32 hash of a string.</value>
@@ -154,6 +166,9 @@
     <value>Number of entries</value>
   </data>
   <data name="SWB2DatabaseFile.Entry.ValueLength.Name" xml:space="preserve">
+    <value>Number of values</value>
+  </data>
+  <data name="TweaksFile.ValueLength.Name" xml:space="preserve">
     <value>Number of values</value>
   </data>
   <data name="SWB2DatabaseFile.Entry.Value.Name" xml:space="preserve">

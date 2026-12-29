@@ -1,0 +1,40 @@
+//------------------------------------------------
+// TBIN is a binary key-value format used by
+// gameplay tweaks in Hexane Engine, Slant Six Games
+//------------------------------------------------
+
+// determine endianness
+// the file has no magic identifier :( so try something sane-ish...
+LittleEndian();
+local uint32 magic = ReadInt();
+if ( magic > 0xFFFF )
+	BigEndian();
+
+uint32 numBools;
+struct TweakBool
+{
+	uint32 nameHash; // CRC32
+	byte value;
+} bools[numBools] <optimize=false>;
+
+uint32 numInts;
+struct TweakInt
+{
+	uint32 nameHash; // CRC32
+	int32 value;
+} ints[numInts] <optimize=false>;
+
+uint32 numFloats;
+struct TweakFloat
+{
+	uint32 nameHash; // CRC32
+	float value;
+} floats[numFloats] <optimize=false>;
+
+uint32 numFloatArrays;
+struct TweakFloatArray
+{
+	uint32 nameHash; // CRC32
+	byte valueCount;
+	float values[valueCount];
+} floatArrays[numFloatArrays] <optimize=false>;
