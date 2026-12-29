@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using System.Diagnostics;
 
 namespace ORCToolKit
 {
@@ -12,7 +13,9 @@ namespace ORCToolKit
 		{
 			get
 			{
-				return Resources.ORCToolKit.ResourceManager.GetString( DisplayNameValue ) ?? string.Empty;
+				string? localizedText = Resources.ORCToolKit.ResourceManager.GetString( DisplayNameValue );
+				Debug.Assert( localizedText != null );
+				return localizedText ?? string.Empty;
 			}
 		}
 	}
