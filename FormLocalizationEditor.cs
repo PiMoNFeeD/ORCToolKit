@@ -7,14 +7,14 @@ namespace ORCToolKit
 		private FileTypes.LocalizationFile _file = new FileTypes.LocalizationFile();
 
 		override protected FileTypes.IFileType? CurrentFile { get { return _file; } }
-		override protected string FileDialogFilter { get { return "All files (*.*)|*.*"; } }
+		override protected string FileOpenDialogFilter { get { return "All files (*.*)|*.*"; } }
+		override protected string FileSaveDialogFilter { get { return "All files (*.*)|*.*"; } }
 
 		public FormLocalizationEditor()
 		{
 			InitializeComponent();
 			LocalizeComponent();
 
-			Shown += FormLocalizationEditor_Shown;
 			OnSaveFile += FormLocalizationEditor_OnSaveFile;
 			OnEntriesUpdated += FormLocalizationEditor_OnEntriesUpdated;
 			TextEntriesGridView.DataSource = _file.TextEntries;
@@ -44,24 +44,13 @@ namespace ORCToolKit
 			}
 		}
 
-		private void FormLocalizationEditor_Shown( object? sender, EventArgs e )
-		{
-			// keep in sync with FormLocalizationEditor_OnEntriesUpdated
-			MenuStripItemFileSave.Enabled = false;
-			MenuStripItemEditSearch.Enabled = (_file.TextEntries.Count > 0);
-			MenuStripItemEditSearchForward.Enabled = (_file.TextEntries.Count > 0) && !string.IsNullOrEmpty( LastSearchString );
-			MenuStripItemEditSearchBackward.Enabled = (_file.TextEntries.Count > 0) && !string.IsNullOrEmpty( LastSearchString );
-			StatusStripEntriesLabel.Text = string.Format( Resources.ORCToolKit.NumberOfEntries, _file.TextEntries.Count );
-		}
-
-		private void FormLocalizationEditor_OnSaveFile( Object? sender, EventArgs e )
+		private void FormLocalizationEditor_OnSaveFile( object? sender, EventArgs e )
 		{
 			MenuStripItemFileSave.Enabled = false;
 		}
 
 		private void FormLocalizationEditor_OnEntriesUpdated( object? sender, EntriesUpdatedEventArgs e )
 		{
-			// keep in sync with FormLocalizationEditor_Shown
 			MenuStripItemFileSave.Enabled = e.HasUnsavedEdits;
 			MenuStripItemEditSearch.Enabled = (_file.TextEntries.Count > 0);
 			MenuStripItemEditSearchForward.Enabled = (_file.TextEntries.Count > 0) && !string.IsNullOrEmpty( LastSearchString );
@@ -69,7 +58,7 @@ namespace ORCToolKit
 			StatusStripEntriesLabel.Text = string.Format( Resources.ORCToolKit.NumberOfEntries, _file.TextEntries.Count );
 		}
 
-		private void TextEntriesGridView_CellValueChanged( Object? sender, DataGridViewCellEventArgs e )
+		private void TextEntriesGridView_CellValueChanged( object? sender, DataGridViewCellEventArgs e )
 		{
 			EntriesUpdated();
 		}

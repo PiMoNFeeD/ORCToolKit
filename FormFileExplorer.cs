@@ -153,20 +153,20 @@ namespace ORCToolKit
 
 		private void MenuStripItemToolsLocalizationEditor_Click( object sender, EventArgs e )
 		{
-			FormLocalizationEditor localizationEditor = new FormLocalizationEditor();
-			localizationEditor.Show();
+			FormLocalizationEditor editor = new FormLocalizationEditor();
+			editor.Show();
 		}
 
 		private void MenuStripItemToolsSSGArchiveEditor_Click( object sender, EventArgs e )
 		{
-			FormSSGArchiveEditor ssgArchiveEditor = new FormSSGArchiveEditor();
-			ssgArchiveEditor.Show();
+			FormSSGArchiveEditor editor = new FormSSGArchiveEditor();
+			editor.Show();
 		}
 
 		private void MenuStripItemToolsSWB2DatabaseEditor_Click( object sender, EventArgs e )
 		{
-			FormSWB2DatabaseEditor swb2DatabaseEditor = new FormSWB2DatabaseEditor();
-			swb2DatabaseEditor.Show();
+			FormSWB2DatabaseEditor editor = new FormSWB2DatabaseEditor();
+			editor.Show();
 		}
 	}
 }

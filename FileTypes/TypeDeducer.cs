@@ -93,7 +93,8 @@ namespace ORCToolKit.FileTypes
 		static public Form? GuessFromBufferAndOpen( string? fileName, Stream fileStream, Form? parentForm = null, bool silent = false )
 		{
 			FormEditor? editor = null;
-			switch ( GuessFromBuffer( fileName, fileStream ) )
+			FileType fileType = GuessFromBuffer( fileName, fileStream );
+			switch ( fileType )
 			{
 				case FileType.LocalizationContainer:
 				{
@@ -126,11 +127,13 @@ namespace ORCToolKit.FileTypes
 
 			if ( editor != null )
 			{
-				editor.OpenFile( fileStream );
+				// this used to OpenFile before showing the dialog, but apparently that
+				// is ORDERS OF MAGNITUDE slower, the fuck?
 				if ( parentForm != null )
 					editor.ShowDialog( parentForm );
 				else
 					editor.Show();
+				editor.OpenFile( fileStream, fileType );
 			}
 			return editor;
 		}

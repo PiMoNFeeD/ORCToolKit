@@ -1,5 +1,4 @@
 ﻿using ORCToolKit.Extensions;
-using ORCToolKit.FileTypes;
 using ORCToolKit.Search;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -12,14 +11,14 @@ namespace ORCToolKit
 		private Int32 _lastOpenedSection = -1;
 
 		override protected FileTypes.IFileType? CurrentFile { get { return _file; } }
-		override protected string FileDialogFilter { get { return "SSG Archives (*.ssg)|*.ssg"; } }
+		override protected string FileOpenDialogFilter { get { return "SSG Archives (*.ssg)|*.ssg"; } }
+		override protected string FileSaveDialogFilter { get { return "SSG Archives (*.ssg)|*.ssg"; } }
 
 		public FormSSGArchiveEditor()
 		{
 			InitializeComponent();
 			LocalizeComponent();
 
-			Shown += FormSSGArchiveEditor_Shown;
 			OnNewFile += FormSSGArchiveEditor_OnNewFile;
 			OnOpenFile += FormSSGArchiveEditor_OnOpenFile;
 			OnSaveFile += FormSSGArchiveEditor_OnSaveFile;
@@ -54,16 +53,6 @@ namespace ORCToolKit
 			}
 		}
 
-		private void FormSSGArchiveEditor_Shown( object? sender, EventArgs e )
-		{
-			// keep in sync with FormSSGArchiveEditor_OnEntriesUpdated
-			MenuStripItemFileSave.Enabled = false;
-			MenuStripItemEditSearch.Enabled = (_file.DataSections.Count > 0);
-			MenuStripItemEditSearchForward.Enabled = (_file.DataSections.Count > 0) && !string.IsNullOrEmpty( LastSearchString );
-			MenuStripItemEditSearchBackward.Enabled = (_file.DataSections.Count > 0) && !string.IsNullOrEmpty( LastSearchString );
-			StatusStripEntriesLabel.Text = string.Format( Resources.ORCToolKit.NumberOfEntries, _file.DataSections.Count );
-		}
-
 		private void FormSSGArchiveEditor_OnNewFile( object? sender, EventArgs e )
 		{
 			_lastOpenedSection = -1;
@@ -86,14 +75,13 @@ namespace ORCToolKit
 			}
 		}
 
-		private void FormSSGArchiveEditor_OnSaveFile( Object? sender, EventArgs e )
+		private void FormSSGArchiveEditor_OnSaveFile( object? sender, EventArgs e )
 		{
 			MenuStripItemFileSave.Enabled = false;
 		}
 
 		private void FormSSGArchiveEditor_OnEntriesUpdated( object? sender, EntriesUpdatedEventArgs e )
 		{
-			// keep in sync with FormSSGArchiveEditor_Shown
 			MenuStripItemFileSave.Enabled = e.HasUnsavedEdits;
 			MenuStripItemEditSearch.Enabled = (_file.DataSections.Count > 0);
 			MenuStripItemEditSearchForward.Enabled = (_file.DataSections.Count > 0) && !string.IsNullOrEmpty( LastSearchString );
@@ -160,7 +148,7 @@ namespace ORCToolKit
 				// TODO: swap RawData for a memory stream to save directly into it, without a middleman stream
 				using ( MemoryStream fileStream = new MemoryStream() )
 				{
-					file.SaveToBuffer( fileStream );
+					file.SaveToBuffer( fileStream, file.Type );
 
 					_file.DataSections[_lastOpenedSection].RawData = fileStream.ToArray();
 					FilesListView.Items[_lastOpenedSection].SubItems[2].Text = fileStream.Length.ToString(); // cursed

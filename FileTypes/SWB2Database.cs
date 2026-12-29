@@ -558,12 +558,14 @@ namespace ORCToolKit.FileTypes
 		public List<EntryTable> EntryTables = new List<EntryTable>();
 		private Endianness _fileEndianness = Endianness.Little;
 
+		public FileType Type { get { return FileType.SWB2Database; } }
+
 		public void Reset()
 		{
 			EntryTables.Clear();
 		}
 
-		public void LoadFromBuffer( Stream bufferStream )
+		public void LoadFromBuffer( Stream bufferStream, FileType fileType )
 		{
 			Reset();
 
@@ -620,7 +622,7 @@ namespace ORCToolKit.FileTypes
 			}
 		}
 
-		public void SaveToBuffer( Stream bufferStream )
+		public void SaveToBuffer( Stream bufferStream, FileType fileType )
 		{
 			try
 			{

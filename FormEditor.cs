@@ -21,7 +21,8 @@ namespace ORCToolKit
 		protected bool LastSearchCaseSensitive = false;
 
 		virtual protected FileTypes.IFileType? CurrentFile { get { return null; } } // can't throw an exception because VS designer sucks ass...
-		virtual protected string FileDialogFilter { get { throw new NotImplementedException(); } }
+		virtual protected string FileOpenDialogFilter { get { throw new NotImplementedException(); } }
+		virtual protected string FileSaveDialogFilter { get { throw new NotImplementedException(); } }
 
 		protected event EventHandler? OnNewFile;
 		protected event EventHandler? OnOpenFile;
@@ -54,9 +55,9 @@ namespace ORCToolKit
 			}
 		}
 
-		public void OpenFile( Stream fileBuffer )
+		public void OpenFile( Stream fileBuffer, FileTypes.FileType fileType )
 		{
-			CurrentFile?.LoadFromBuffer( fileBuffer );
+			CurrentFile?.LoadFromBuffer( fileBuffer, fileType );
 
 			if ( OnOpenFile != null )
 				OnOpenFile( this, new EventArgs() );
@@ -64,16 +65,16 @@ namespace ORCToolKit
 			EntriesUpdated( false );
 		}
 
-		public void SaveFile( Stream fileBuffer )
+		public void SaveFile( Stream fileBuffer, FileTypes.FileType fileType )
 		{
 			_hasUnsavedEdits = false;
-			CurrentFile?.SaveToBuffer( fileBuffer );
+			CurrentFile?.SaveToBuffer( fileBuffer, fileType );
 
 			if ( OnSaveFile != null )
 				OnSaveFile( this, new EventArgs() );
 		}
 
-		public void SaveFile( FormEditor editor )
+		public void SaveFile( FormEditor editor, FileTypes.FileType fileType )
 		{
 			_hasUnsavedEdits = false;
 			editor.SaveChild( CurrentFile );
@@ -98,14 +99,14 @@ namespace ORCToolKit
 			{
 				using ( OpenFileDialog fileDialog = new OpenFileDialog() )
 				{
-					fileDialog.Filter = FileDialogFilter;
+					fileDialog.Filter = FileOpenDialogFilter;
 					fileDialog.RestoreDirectory = true;
 					fileDialog.Multiselect = false;
 					if ( fileDialog.ShowDialog() == DialogResult.OK )
 					{
 						using ( FileStream file = new FileStream( fileDialog.FileName, FileMode.Open, FileAccess.Read ) )
 						{
-							OpenFile( file );
+							OpenFile( file, FileTypes.TypeDeducer.GuessFromBuffer( fileDialog.FileName, file ) );
 						}
 					}
 				}
@@ -126,13 +127,13 @@ namespace ORCToolKit
 
 			using ( SaveFileDialog fileDialog = new SaveFileDialog() )
 			{
-				fileDialog.Filter = FileDialogFilter;
+				fileDialog.Filter = FileSaveDialogFilter;
 				fileDialog.RestoreDirectory = true;
 				if ( fileDialog.ShowDialog() == DialogResult.OK )
 				{
 					using ( FileStream file = new FileStream( fileDialog.FileName, FileMode.Create, FileAccess.Write ) )
 					{
-						SaveFile( file );
+						SaveFile( file, FileTypes.TypeDeducer.GuessFromBuffer( fileDialog.FileName, file ) );
 					}
 					return true;
 				}
@@ -187,7 +188,7 @@ namespace ORCToolKit
 		private void FormEditor_Shown( object? sender, EventArgs e )
 		{
 			OwnedByAnotherEditor = Owner is FormEditor;
-			_hasUnsavedEdits = false;
+			EntriesUpdated( false );
 		}
 
 		private void FormSearch_OnSearch( object sender, SearchEventArgs e )

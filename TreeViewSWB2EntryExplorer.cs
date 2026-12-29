@@ -1,6 +1,5 @@
 ﻿using ORCToolKit.FileTypes;
 using System.Diagnostics;
-using static System.ComponentModel.Design.ObjectSelectorEditor;
 
 namespace ORCToolKit
 {
@@ -118,6 +117,8 @@ namespace ORCToolKit
 			if ( e.Node.FirstNode != null && e.Node.FirstNode.Tag != null )
 				return;
 
+			BeginUpdate();
+
 			e.Node.Nodes.Clear();
 
 			SWB2DatabaseFile.EntryTable parentEntryTable = (SWB2DatabaseFile.EntryTable)e.Node.Tag;
@@ -137,6 +138,8 @@ namespace ORCToolKit
 				}
 			}
 			e.Node.Nodes.AddRange( entryNodes );
+
+			EndUpdate();
 		}
 	}
 }

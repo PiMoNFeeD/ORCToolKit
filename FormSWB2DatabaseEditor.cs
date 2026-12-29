@@ -9,14 +9,14 @@ namespace ORCToolKit
 	{
 		private SWB2DatabaseFile _file = new SWB2DatabaseFile();
 		override protected IFileType? CurrentFile { get { return _file; } }
-		override protected string FileDialogFilter { get { return "SWB2 files (*.swb2)|*.swb2"; } }
+		override protected string FileOpenDialogFilter { get { return "SWB2 files (*.swb2)|*.swb2"; } }
+		override protected string FileSaveDialogFilter { get { return "SWB2 files (*.swb2)|*.swb2"; } }
 
 		public FormSWB2DatabaseEditor()
 		{
 			InitializeComponent();
 			LocalizeComponent();
 
-			Shown += FormSWB2DatabaseEditor_Shown;
 			OnNewFile += FormSWB2DatabaseEditor_OnNewFile;
 			OnOpenFile += FormSWB2DatabaseEditor_OnOpenFile;
 			OnSaveFile += FormSWB2DatabaseEditor_OnSaveFile;
@@ -48,16 +48,6 @@ namespace ORCToolKit
 			}
 		}
 
-		private void FormSWB2DatabaseEditor_Shown( object? sender, EventArgs e )
-		{
-			// keep in sync with FormSWB2DatabaseEditor_OnEntriesUpdated
-			MenuStripItemFileSave.Enabled = false;
-			MenuStripItemEditSearch.Enabled = (_file.EntryTables.Count > 0);
-			MenuStripItemEditSearchForward.Enabled = (_file.EntryTables.Count > 0) && !string.IsNullOrEmpty( LastSearchString );
-			MenuStripItemEditSearchBackward.Enabled = (_file.EntryTables.Count > 0) && !string.IsNullOrEmpty( LastSearchString );
-			StatusStripEntriesLabel.Text = string.Format( Resources.ORCToolKit.NumberOfEntries, _file.EntryTables.Count );
-		}
-
 		private void FormSWB2DatabaseEditor_OnNewFile( object? sender, EventArgs e )
 		{
 			EntryTreeView.Nodes.Clear();
@@ -69,7 +59,7 @@ namespace ORCToolKit
 			EntryTreeView.LoadSWB2File( _file );
 		}
 
-		private void FormSWB2DatabaseEditor_OnSaveFile( Object? sender, EventArgs e )
+		private void FormSWB2DatabaseEditor_OnSaveFile( object? sender, EventArgs e )
 		{
 			MenuStripItemFileSave.Enabled = false;
 		}
@@ -98,7 +88,6 @@ namespace ORCToolKit
 				}
 			}
 
-			// keep in sync with FormSWB2DatabaseEditor_Shown
 			MenuStripItemFileSave.Enabled = e.HasUnsavedEdits;
 			MenuStripItemEditSearch.Enabled = (_file.EntryTables.Count > 0);
 			MenuStripItemEditSearchForward.Enabled = (_file.EntryTables.Count > 0) && !string.IsNullOrEmpty( LastSearchString );
@@ -302,15 +291,15 @@ namespace ORCToolKit
 			RemoveTreeNode( selectedNode );
 		}
 
-		private void EntryPropertyGrid_PropertyValueChanged( object s, PropertyValueChangedEventArgs e )
+		private void EntryPropertyGrid_PropertyValueChanged( object sender, PropertyValueChangedEventArgs e )
 		{
-			if ( s is not PropertyGrid )
+			if ( sender is not PropertyGrid )
 				return;
 
-			PropertyGrid entryPropertyGrid = (PropertyGrid)s;
+			PropertyGrid entryPropertyGrid = (PropertyGrid)sender;
 			TreeNode? treeNode = EntryTreeView.FindTreeNodeForEntry( EntryPropertyGrid.SelectedObject );
 			Debug.Assert( treeNode != null );
-			EntryPropertyGrid.Refresh();
+			entryPropertyGrid.Refresh();
 
 			EntriesUpdated();
 		}
@@ -424,39 +413,37 @@ namespace ORCToolKit
 			{
 				if ( entryTable.ParentTable != null )
 				{
-					bool bSuccess = false;
+					bool success = false;
 					foreach ( SWB2DatabaseFile.Entry entry in entryTable.ParentTable.Entries )
 					{
 						if ( entry.Value == entryToRemove )
 						{
-							entryTable.Entries.Remove( entry );
-							bSuccess = true;
+							success = entryTable.Entries.Remove( entry );
 							break;
 						}
 					}
-					Debug.Assert( bSuccess );
+					Debug.Assert( success );
 				}
 				else
 				{
-					bool bSuccess = _file.EntryTables.Remove( entryTable );
-					Debug.Assert( bSuccess );
+					bool success = _file.EntryTables.Remove( entryTable );
+					Debug.Assert( success );
 				}
 			}
 			else if ( entryToRemove is SWB2DatabaseFile.Entry entry )
 			{
 				Debug.Assert( entry.ParentTable != null );
 
-				bool bSuccess = false;
+				bool success = false;
 				foreach ( SWB2DatabaseFile.Entry subEntry in entry.ParentTable.Entries )
 				{
 					if ( subEntry == entry )
 					{
-						entry.ParentTable.Entries.Remove( subEntry );
-						bSuccess = true;
+						success = entry.ParentTable.Entries.Remove( subEntry );
 						break;
 					}
 				}
-				Debug.Assert( bSuccess );
+				Debug.Assert( success );
 			}
 			else
 			{

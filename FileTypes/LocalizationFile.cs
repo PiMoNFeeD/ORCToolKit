@@ -33,12 +33,14 @@ namespace ORCToolKit.FileTypes
 
 		public SuspendableBindingList<TextEntry> TextEntries = new SuspendableBindingList<TextEntry>();
 
+		public FileType Type { get { return FileType.LocalizationContainer; } }
+
 		public void Reset()
 		{
 			TextEntries.Clear();
 		}
 
-		public void LoadFromBuffer( Stream bufferStream )
+		public void LoadFromBuffer( Stream bufferStream, FileType fileType )
 		{
 			Reset();
 			TextEntries.Suspend();
@@ -93,7 +95,7 @@ namespace ORCToolKit.FileTypes
 			}
 		}
 
-		public void SaveToBuffer( Stream bufferStream )
+		public void SaveToBuffer( Stream bufferStream, FileType fileType )
 		{
 			try
 			{

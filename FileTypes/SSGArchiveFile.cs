@@ -60,12 +60,14 @@ namespace ORCToolKit.FileTypes
 		// TODO: different files split at different sizes! but how to calculate that???
 		private const Int32 MaxCompressionSize = CompressionSize * 4;
 
+		public FileType Type { get { return FileType.SSGArchive; } }
+
 		public void Reset()
 		{
 			DataSections.Clear();
 		}
 
-		public void LoadFromBuffer( Stream bufferStream )
+		public void LoadFromBuffer( Stream bufferStream, FileType fileType )
 		{
 			Reset();
 
@@ -209,7 +211,7 @@ namespace ORCToolKit.FileTypes
 			}
 		}
 
-		public void SaveToBuffer( Stream bufferStream )
+		public void SaveToBuffer( Stream bufferStream, FileType fileType )
 		{
 			try
 			{
