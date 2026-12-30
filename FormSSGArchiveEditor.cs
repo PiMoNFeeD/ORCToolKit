@@ -94,43 +94,40 @@ namespace ORCToolKit
 			MenuStripItemEditSearchForward.Enabled = true;
 			MenuStripItemEditSearchBackward.Enabled = true;
 
+			Int32 startingPoint = 0;
+			Int32 increment = 1;
 			switch ( direction )
 			{
 				case SearchDirection.Forward:
 				{
-					for ( int i = FilesListView.SelectedIndices.Count != 0 ? FilesListView.SelectedIndices[FilesListView.SelectedItems.Count - 1] + 1 : 0;
-						i < _file.DataSections.Count; i++ )
-					{
-						if ( StringSearch.Compare( _file.DataSections[i].Name, searchString, wholeWord, caseSensitive ) )
-						{
-							foreach ( ListViewItem item in FilesListView.Items )
-							{
-								item.Focused = (item.Index == i);
-								item.Selected = (item.Index == i);
-							}
-							return true;
-						}
-					}
-
+					increment = 1;
+					if ( FilesListView.SelectedIndices.Count != 0 )
+						startingPoint = FilesListView.SelectedIndices[FilesListView.SelectedItems.Count - 1] + 1;
+					else
+						startingPoint = 0;
 					break;
 				}
 				case SearchDirection.Backward:
 				{
-					for ( int i = FilesListView.SelectedIndices.Count != 0 ? FilesListView.SelectedIndices[0] - 1 : _file.DataSections.Count - 1;
-						i >= 0; i-- )
-					{
-						if ( StringSearch.Compare( _file.DataSections[i].Name, searchString, wholeWord, caseSensitive ) )
-						{
-							foreach ( ListViewItem item in FilesListView.Items )
-							{
-								item.Focused = (item.Index == i);
-								item.Selected = (item.Index == i);
-							}
-							return true;
-						}
-					}
-
+					increment = -1;
+					if ( FilesListView.SelectedIndices.Count != 0 )
+						startingPoint = FilesListView.SelectedIndices[0] - 1;
+					else
+						startingPoint = _file.DataSections.Count - 1;
 					break;
+				}
+			}
+
+			for ( int i = startingPoint; i >= 0 && i < _file.DataSections.Count; i += increment )
+			{
+				if ( StringSearch.Compare( _file.DataSections[i].Name, searchString, wholeWord, caseSensitive ) )
+				{
+					foreach ( ListViewItem item in FilesListView.Items )
+					{
+						item.Focused = (item.Index == i);
+						item.Selected = (item.Index == i);
+					}
+					return true;
 				}
 			}
 

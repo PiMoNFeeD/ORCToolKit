@@ -68,53 +68,60 @@ namespace ORCToolKit
 			MenuStripItemEditSearchForward.Enabled = true;
 			MenuStripItemEditSearchBackward.Enabled = true;
 
+			Int32 startingPoint = 0;
+			Int32 increment = 1;
 			switch ( direction )
 			{
 				case SearchDirection.Forward:
 				{
-					for ( int i = TextEntriesGridView.CurrentRow != null ? TextEntriesGridView.CurrentRow.Index : 0; i < TextEntriesGridView.Rows.Count; i++ )
-					{
-						foreach ( DataGridViewCell cell in TextEntriesGridView.Rows[i].Cells )
-						{
-							if ( TextEntriesGridView.CurrentCell != null )
-							{
-								// if this is a cell on the same row, skip it if it's behind of currently selected one
-								if ( TextEntriesGridView.CurrentCell.RowIndex == cell.RowIndex && cell.ColumnIndex <= TextEntriesGridView.CurrentCell.ColumnIndex )
-									continue;
-							}
-
-							if ( StringSearch.Compare( (string)cell.Value, searchString, wholeWord, caseSensitive ) )
-							{
-								TextEntriesGridView.CurrentCell = cell;
-								return true;
-							}
-						}
-					}
-
+					increment = 1;
+					if ( TextEntriesGridView.CurrentRow != null )
+						startingPoint = TextEntriesGridView.CurrentRow.Index;
+					else
+						startingPoint = 0;
 					break;
 				}
 				case SearchDirection.Backward:
 				{
-					for ( int i = TextEntriesGridView.CurrentRow != null ? TextEntriesGridView.CurrentRow.Index : TextEntriesGridView.Rows.Count - 1; i >= 0; i-- )
+					increment = -1;
+					if ( TextEntriesGridView.CurrentRow != null )
+						startingPoint = TextEntriesGridView.CurrentRow.Index;
+					else
+						startingPoint = TextEntriesGridView.Rows.Count - 1;
+					break;
+				}
+			}
+
+			for ( int i = startingPoint; i >= 0 && i < TextEntriesGridView.Rows.Count; i += increment )
+			{
+				foreach ( DataGridViewCell cell in TextEntriesGridView.Rows[i].Cells )
+				{
+					if ( TextEntriesGridView.CurrentCell != null )
 					{
-						foreach ( DataGridViewCell cell in TextEntriesGridView.Rows[i].Cells )
+						switch ( direction )
 						{
-							if ( TextEntriesGridView.CurrentCell != null )
+							case SearchDirection.Forward:
+							{
+								// if this is a cell on the same row, skip it if it's behind of currently selected one
+								if ( TextEntriesGridView.CurrentCell.RowIndex == cell.RowIndex && cell.ColumnIndex <= TextEntriesGridView.CurrentCell.ColumnIndex )
+									continue;
+								break;
+							}
+							case SearchDirection.Backward:
 							{
 								// if this is a cell on the same row, skip it if it's ahead of currently selected one
 								if ( TextEntriesGridView.CurrentCell.RowIndex == cell.RowIndex && cell.ColumnIndex >= TextEntriesGridView.CurrentCell.ColumnIndex )
 									continue;
-							}
-
-							if ( StringSearch.Compare( (string)cell.Value, searchString, wholeWord, caseSensitive ) )
-							{
-								TextEntriesGridView.CurrentCell = cell;
-								return true;
+								break;
 							}
 						}
 					}
 
-					break;
+					if ( StringSearch.Compare( (string)cell.Value, searchString, wholeWord, caseSensitive ) )
+					{
+						TextEntriesGridView.CurrentCell = cell;
+						return true;
+					}
 				}
 			}
 

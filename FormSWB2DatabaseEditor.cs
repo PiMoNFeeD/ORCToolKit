@@ -106,10 +106,26 @@ namespace ORCToolKit
 			MenuStripItemEditSearchForward.Enabled = true;
 			MenuStripItemEditSearchBackward.Enabled = true;
 
+			Int32 startingPoint = 0;
+			Int32 increment = 1;
+			switch ( direction )
+			{
+				case SearchDirection.Forward:
+				{
+					increment = 1;
+					startingPoint = 0;
+					break;
+				}
+				case SearchDirection.Backward:
+				{
+					increment = -1;
+					startingPoint = _file.EntryTables.Count - 1;
+					break;
+				}
+			}
+
 			object? selectedEntry = EntryTreeView.SelectedNode?.Tag;
-			for ( Int32 i = (direction == SearchDirection.Backward) ? (_file.EntryTables.Count - 1) : 0;
-				  i >= 0 && i < _file.EntryTables.Count;
-				  i += (direction == SearchDirection.Backward) ? -1 : 1 )
+			for ( Int32 i = startingPoint; i >= 0 && i < _file.EntryTables.Count; i += increment )
 			{
 				object? searchResult = RecursiveFindSWB2Entry( _file.EntryTables[i], ref selectedEntry, direction, searchString, wholeWord, caseSensitive );
 				if ( searchResult != null )
