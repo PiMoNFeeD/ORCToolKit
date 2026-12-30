@@ -485,6 +485,7 @@ sound_locking
 sound_opening
 sound_unlocking
 spawnExplosion
+spawnOnLanding
 spawnPoint
 spawnRadius
 spawnType

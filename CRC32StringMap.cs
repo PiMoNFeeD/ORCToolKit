@@ -10,20 +10,21 @@ namespace ORCToolKit
 		static public void Initialize()
 		{
 			// strings.txt always lives in the EXE folder, regardless of where the working directory is
-			string? directory = Path.GetDirectoryName( Assembly.GetExecutingAssembly().Location );
-			if ( directory == null )
-				return;
+			string directory = Path.Combine( AppContext.BaseDirectory, @"CRC32" );
 
 			try
 			{
-				using ( StreamReader reader = new StreamReader( directory + @"\strings.txt" ) )
+				foreach ( string file in Directory.EnumerateFiles( directory ) )
 				{
-					string? line;
-					while ( (line = reader.ReadLine()) != null )
-						_dict.TryAdd( line.GetCRC32(), line );
+					using ( StreamReader reader = new StreamReader( file ) )
+					{
+						string? line;
+						while ( (line = reader.ReadLine()) != null )
+							_dict.TryAdd( line.GetCRC32(), line );
+					}
 				}
 			}
-			catch ( FileNotFoundException )
+			catch ( Exception ex ) when ( ex is FileNotFoundException || ex is DirectoryNotFoundException )
 			{
 				// ignore this one, but still throw others
 			}
