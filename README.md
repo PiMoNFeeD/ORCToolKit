@@ -1,9 +1,9 @@
 # ORCToolKit
 A C# tool that can do a bunch of stuff with Hexane Engine's Resident Evil: Operation Raccoon City files. Everything is based on manually reverse-engineering the game and it's assets.
 
-Created to make modding RE:ORC easier, and improve my C# skills =) (this is the first big app I made on C#).
+Created to make modding RE:ORC easier, and improve my C# skills =) as this is the first big project I made on C#.
 
-<img alt="README_image_swb2_editor" src="https://raw.githubusercontent.com/PiMoNFeeD/ORCToolKit/refs/heads/main/Assets/README_image_swb2_editor.png" />
+<img alt="README_image_localization_and_swb2_editor" src="https://raw.githubusercontent.com/PiMoNFeeD/ORCToolKit/refs/heads/main/Assets/README_image_localization_and_swb2_editor.png" />
 
 # Capabilities
 Consider this a future roadmap:
@@ -13,7 +13,7 @@ Consider this a future roadmap:
 | Editing compressed SSG archives (i.e. texture and model archives)                       | ✔️ | ❌ (unknown compression) | ✔️ | ❌ |
 | Editing SSG archives that are both compressed and uncompressed (i.e. cutscene archives) | ✔️ | ❌ (unknown compression) | ❌ | ❌ |
 | Localization editing                                                                    | ✔️ | ✔️ | ❌ | ❌ |
-| SWB2 database editing (things like character stats or level layouts)                    | ✔️ | ✔️ | ❌ | ❌ |
+| SWB2 database editing (i.e. character stats or level layouts)                           | ✔️ | ✔️ | ❌ | ❌ |
 | Model viewer                                                                            | ❌ | ❌ | ✔️ (see below) | ❓ |
 | Animation viewer                                                                        | ❌ | ❌ | ✔️ (see below) | ❓ |
 | Tweaks (.tbin files)                                                                    | ✔️ | ✔️ | ❌ | ❌ |
