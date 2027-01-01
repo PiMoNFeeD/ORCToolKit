@@ -150,6 +150,8 @@ namespace ORCToolKit
 		protected void InvokeSearch( SearchDirection direction, string searchString, bool wholeWord, bool caseSensitive )
 		{
 			LastSearchString = searchString;
+			LastSearchWholeWord = wholeWord;
+			LastSearchCaseSensitive = caseSensitive;
 
 			if ( !TrySearch( direction, searchString, wholeWord, caseSensitive ) )
 			{
